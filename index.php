@@ -32,33 +32,59 @@
             font-family: 'Segoe UI', sans-serif;
         }
 
-        /* ─── NAVBAR ─── */
-        .navbar-custom {
-            position: sticky; top: 0; z-index: 999;
-            background: rgba(5, 20, 60, 0.90);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255,255,255,0.08);
-        }
         .brand-title {
             color: #fff; font-size: 1.4rem; font-weight: 700; text-decoration: none;
         }
-        .brand-title:hover { color: #93c5fd; }
-        .nav-link {
-            color: #93c5fd !important; font-weight: 600;
-            border-radius: 8px; padding: 8px 16px !important;
-            transition: all 0.3s ease;
+
+        /* ─── NAVBAR ─── */
+        .navbar-custom .nav-link {
+            position: relative;
+            color: #94a3b8 !important;
+            background: transparent !important;
+            font-weight: 500;
+            font-size: 0.92rem;
+            padding: 8px 4px !important;
+            margin: 0 10px;
+            border-radius: 0;
+            transition: color 0.2s ease;
         }
-        .nav-link:hover, .nav-link.active {
-            background-color: #0d6efd !important; color: #fff !important;
+
+        .navbar-custom .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: #3b82f6;
+            border-radius: 999px;
+            transition: width 0.25s ease;
         }
-        .nav-link-login {
-            background: linear-gradient(135deg, #3b82f6, #3b82f6) !important;
-            color: #fff !important;
-            border-radius: 10px !important;
+
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            color: #ffffff !important;
         }
-        .nav-link-login:hover {
-            background: linear-gradient(135deg, #3b82f6, #2563eb) !important;
-            transform: translateY(-2px);
+
+        .navbar-custom .nav-link:hover::after,
+        .navbar-custom .nav-link.active::after {
+            width: 100%;
+        }
+
+        .navbar-custom .nav-link-login {
+            background-color: #3b82f6 !important;
+            color: #ffffff !important;
+            padding: 8px 16px !important;
+            margin-left: 12px;
+            border-radius: 9px;
+        }
+
+        .navbar-custom .nav-link-login::after {
+            display: none;
+        }
+
+        .navbar-custom .nav-link-login:hover {
+            background-color: #2563eb !important;
         }
 
         /* ─── SECTION OFFSET ─── */
@@ -280,6 +306,20 @@
                 </a>
             </li>
         </ul>
+
+        <div class="mobile-drawer d-lg-none px-4 py-3 d-none" id="navMenuMobile">
+            <div class="d-flex flex-column gap-2">
+                <a href="#beranda" class="nav-link"><i class="bi bi-house-door me-2"></i>Home</a>
+                <a href="#profil" class="nav-link"><i class="bi bi-person me-2"></i>About</a>
+                <a href="#skill" class="nav-link"><i class="bi bi-lightning-charge me-2"></i>Skill</a>
+                <a href="#portofolio" class="nav-link"><i class="bi bi-briefcase me-2"></i>Project</a>
+                <a href="#contact" class="nav-link"><i class="bi bi-envelope me-2"></i>Contact</a>
+                <a href="login.php" class="nav-link nav-link-login mt-2 text-center">
+                    <i class="bi bi-box-arrow-in-right me-1"></i>Login
+                </a>
+            </div>
+        </div>
+    </nav>
 
 
     <div class="container py-4">
