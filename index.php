@@ -30,6 +30,7 @@
             background: linear-gradient(135deg, #0f172a, #1e1b4b, #0f172a);
             min-height: 100vh;
             font-family: 'Segoe UI', sans-serif;
+            overflow-x: hidden;
         }
 
         .brand-title {
@@ -37,6 +38,16 @@
         }
 
         /* ─── NAVBAR ─── */
+        .navbar-custom {
+            position: sticky;
+            top: 0;
+            z-index: 1030;                       
+            background: rgba(15, 23, 42, 0.85); 
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
         .navbar-custom .nav-link {
             position: relative;
             color: #94a3b8 !important;
@@ -275,7 +286,7 @@
         }
 
         /* ─── MOBILE MENU ─── */
-        #navMenuMobile { display: none; }
+        #navMenuMobile { width: 100%; }
         #navMenuMobile.show { display: flex !important; }
     </style>
 </head>
@@ -286,7 +297,7 @@
     <!-- NAVBAR -->
     <nav class="navbar-custom d-flex flex-wrap align-items-center justify-content-between px-4 py-3">
         <!-- KIRI: Brand -->
-        <a href="#beranda" class="brand-title"></i>My Portofolio</a>
+        <a href="#beranda" class="brand-title">My Portofolio</a>
 
         <!-- Hamburger (mobile) -->
         <button class="d-lg-none border-0 bg-transparent text-white fs-4 p-1" id="navToggle" aria-label="Toggle navigation">
@@ -327,7 +338,7 @@
         <!-- BERANDA -->
         <section id="beranda">
             <div class="hero-home">
-                <div class="row align-items-center w-100 g-5">
+                <div class="row align-items-center g-5">
                     <!-- KIRI: Foto -->
                     <div class="col-lg-5 col-md-6 photo-wrapper" data-aos="fade-right" data-aos-duration="1000">
                         <div class="photo-ring">
